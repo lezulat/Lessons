@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tongue Twisters — скороговорки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: #f5efe8;
+            color: #2d2a24;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.92);
+            backdrop-filter: blur(4px);
+            border-radius: 48px;
+            padding: 2.5rem 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06), 0 8px 20px rgba(0,0,0,0.04);
+            border: 1px solid rgba(215, 185, 155, 0.25);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 0.3rem;
+        }
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #3d2b1a;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .help-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50%;
+            transition: 0.15s;
+            line-height: 1;
+            color: #7a5f44;
+        }
+        .help-btn:hover {
+            background: #ede5db;
+            transform: scale(1.1);
+        }
+        .subhead {
+            font-size: 1.1rem;
+            color: #7a5f44;
+            margin-bottom: 2rem;
+            border-left: 4px solid #d9b382;
+            padding-left: 1.2rem;
+            background: #fcf6ed;
+            border-radius: 0 12px 12px 0;
+            padding: 0.5rem 1.2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #f0e7dc;
+            transition: 0.2s;
+        }
+        .card:hover {
+            border-color: #d9b382;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        .card-header .day {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #3d2b1a;
+            background: #ede5db;
+            padding: 0.1rem 1rem;
+            border-radius: 100px;
+        }
+        .card-actions {
+            display: flex;
+            gap: 0.4rem;
+        }
+        .card-actions button {
+            background: #f5f0ea;
+            border: none;
+            border-radius: 40px;
+            width: 44px;
+            height: 44px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e6ddd2;
+            color: #3d2b1a;
+        }
+        .card-actions button:hover {
+            background: #e8ddd0;
+            transform: scale(1.05);
+        }
+        .card-actions button:active {
+            transform: scale(0.95);
+        }
+        .card .en-text {
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 0.4rem;
+            color: #2d2a24;
+        }
+        .card .ru-text {
+            font-size: 1.05rem;
+            color: #5f4a35;
+            margin-bottom: 0.5rem;
+        }
+        .card .transcription {
+            font-size: 1rem;
+            font-family: 'Courier New', monospace;
+            background: #faf7f2;
+            padding: 0.4rem 0.8rem;
+            border-radius: 12px;
+            color: #3a7b9c;
+            border: 1px solid #e6ddd2;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+        .status {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #7a5f44;
+            margin-top: 1.5rem;
+            min-height: 1.8rem;
+        }
+
+        /* Модальное окно */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: #fffcf5;
+            max-width: 780px;
+            width: 100%;
+            max-height: 85vh;
+            border-radius: 40px;
+            padding: 2.5rem 2.8rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid rgba(215, 185, 155, 0.3);
+        }
+        .modal h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #3d2b1a;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .modal h2 .close-btn {
+            margin-left: auto;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #7a5f44;
+            transition: 0.15s;
+            line-height: 1;
+        }
+        .modal h2 .close-btn:hover {
+            color: #3d2b1a;
+            transform: rotate(90deg);
+        }
+        .modal .guide-speak-btn {
+            background: #2d2a24;
+            color: #f5ede4;
+            border: none;
+            border-radius: 60px;
+            padding: 0.7rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+            transition: 0.2s;
+            font-family: inherit;
+            border: 1px solid #4d3b2b;
+        }
+        .modal .guide-speak-btn:hover {
+            background: #1f1c17;
+            transform: scale(1.02);
+        }
+        .modal .tip {
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #ede5db;
+        }
+        .modal .tip:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .modal .tip .title {
+            font-weight: 600;
+            color: #3d2b1a;
+            font-size: 1.05rem;
+        }
+        .modal .tip .desc {
+            color: #5f4a35;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-top: 0.2rem;
+        }
+        .modal .bonus {
+            background: #fcf6ed;
+            padding: 1rem 1.2rem;
+            border-radius: 16px;
+            border-left: 4px solid #d9b382;
+            margin-top: 1rem;
+        }
+        .modal .bonus .title {
+            font-weight: 600;
+            color: #3d2b1a;
+        }
+        .modal .golden {
+            background: #e8ddd0;
+            padding: 0.8rem 1.2rem;
+            border-radius: 16px;
+            margin-top: 1rem;
+            font-weight: 600;
+            text-align: center;
+            color: #3d2b1a;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 1.5rem; }
+            .card { padding: 1.2rem 1.5rem; }
+            .card .en-text { font-size: 1.1rem; }
+            .modal { padding: 1.8rem; }
+            .modal h2 { font-size: 1.4rem; }
+        }
+        @media (max-width: 480px) {
+            .header { flex-direction: row; }
+            h1 { font-size: 1.8rem; }
+            .card .en-text { font-size: 1rem; }
+            .card .transcription { font-size: 0.85rem; }
+            .card-actions button { width: 38px; height: 38px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🗣️ Tongue Twisters</h1>
+        <button class="help-btn" id="helpBtn" title="Памятка">❓</button>
+    </div>
+    <div class="subhead">
+        One tongue twister a day keeps the accent away! 😄
+    </div>
+
+    <div id="cardsContainer"></div>
+
+    <div id="statusMessage" class="status">💡 Нажмите 🎤, чтобы прослушать скороговорку.</div>
+</div>
+
+<!-- Модальное окно с памяткой -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <h2>
+            📖 Памятка
+            <button class="close-btn" id="closeModalBtn">✕</button>
+        </h2>
+        <button class="guide-speak-btn" id="speakGuideBtn">🔊 Озвучить памятку</button>
+
+        <div id="guideContent">
+            <div class="tip">
+                <div class="title">🧐 Understand first</div>
+                <div class="desc">Read the tongue twister slowly. Find unknown words in a dictionary. The sentence must make sense to you.</div>
+            </div>
+            <div class="tip">
+                <div class="title">🤫 Whisper and exaggerate</div>
+                <div class="desc">Whisper the tongue twister very slowly. Make every sound bigger than normal. Feel your lips and tongue move.</div>
+            </div>
+            <div class="tip">
+                <div class="title">🎶 Find the rhythm</div>
+                <div class="desc">Clap your hands or tap your finger. Find the beat of the sentence. Speak like you are telling a little story.</div>
+            </div>
+            <div class="tip">
+                <div class="title">🐢 Slow is good</div>
+                <div class="desc">Do not try to be fast. Try to be clear. First say it perfectly slow. Then try a little faster. Speed gives no prize.</div>
+            </div>
+            <div class="tip">
+                <div class="title">🔁 Repeat 3 times</div>
+                <div class="desc">Say the tongue twister 3 times in a row. Rest for 5 seconds. Then say it 3 times again. This builds muscle memory.</div>
+            </div>
+            <div class="tip">
+                <div class="title">📿 Connect words together</div>
+                <div class="desc">Listen to native speakers. Words often join. For example: "got to" sounds like "gotta". Do not say every word alone.</div>
+            </div>
+            <div class="tip">
+                <div class="title">👋 Move your hand</div>
+                <div class="desc">Move your hand like a conductor. Keep the same rhythm. This helps when the words are hard.</div>
+            </div>
+            <div class="tip">
+                <div class="title">🎙️ Record your voice</div>
+                <div class="desc">Record with your phone. Listen back. You will hear mistakes. You cannot hear them while speaking.</div>
+            </div>
+            <div class="tip">
+                <div class="title">📅 Practice every day</div>
+                <div class="desc">Do tongue twisters for 5 minutes every morning. Your mouth muscles will get stronger. Your speech will get clearer.</div>
+            </div>
+            <div class="tip">
+                <div class="title">🪞 Watch your mouth in a mirror</div>
+                <div class="desc">Look at your lips and tongue. Are they moving correctly? Fix it if you see a mistake.</div>
+            </div>
+            <div class="bonus">
+                <div class="title">🌟 Bonus for English learners</div>
+                <div class="desc">Keep your R soft. And remember: <strong>practice slow = win</strong>.</div>
+            </div>
+            <div style="margin-top: 0.8rem; background: #f0f0f0; padding: 0.8rem 1.2rem; border-radius: 12px;">
+                <strong>Example:</strong> “She sells sea shells on the sea shore.”<br>
+                Start: She… sells… sea… shells… (slow) 🐢<br>
+                Then: She sells sea shells (faster) 🐇<br>
+                Then: Full speed, but clear! 🎯
+            </div>
+            <div class="golden">
+                🏆 Golden rule: Slow and clear is better than fast and messy. Every time.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Данные: 7 скороговорок
+        const twisters = [
+            {
+                day: "Monday",
+                en: "She sells silly seashells by the seashore, but seashells seldom sell in snow.",
+                ru: "Она продаёт глупые морские ракушки у берега моря, но ракушки редко продаются в снегу.",
+                trans: "[ʃi sɛlz ˈsɪli ˈsiːʃɛlz baɪ ðə ˈsiːʃɔːr, bʌt ˈsiːʃɛlz ˈsɛldəm sɛl ɪn snoʊ]"
+            },
+            {
+                day: "Tuesday",
+                en: "Larry rarely likes lemon lollipops, but loves raspberry relish rolls.",
+                ru: "Ларри редко любит лимонные леденцы, но обожает малиновые рулетики с приправой.",
+                trans: "[ˈlæri ˈrɛrli laɪks ˈlɛmən ˈlɑːlipɑps, bʌt lʌvz ˈræzˌbɛri ˈrɛlɪʃ roʊlz]"
+            },
+            {
+                day: "Wednesday",
+                en: "Three thirsty thieves found four thick feathers floating.",
+                ru: "Три испытывающих жажду вора нашли четыре толстых плавающих пера.",
+                trans: "[θri ˈθɜːrsti θivz faʊnd fɔːr θɪk ˈfɛðərz ˈfloʊtɪŋ]"
+            },
+            {
+                day: "Thursday",
+                en: "Owen owns only one onion, but Ophelia offers oatmeal and oranges.",
+                ru: "Оуэн владеет только одной луковицей, но Офелия предлагает овсянку и апельсины.",
+                trans: "[ˈoʊən oʊnz ˈoʊnli wʌn ˈʌnjən, bʌt oʊˈfiːliə ˈɔfərz ˈoʊtˌmil ænd ˈɔrɪndʒɪz]"
+            },
+            {
+                day: "Friday",
+                en: "Charlie chose cheese chips, but Jack juggled juicy jelly beans.",
+                ru: "Чарли выбрал сырные чипсы, а Джек жонглировал сочными желейными бобами.",
+                trans: "[ˈtʃɑrli ʧoʊz ʧiz ʧɪps, bʌt ʤæk ˈʤʌgəld ˈʤusi ˈʤɛli binz]"
+            },
+            {
+                day: "Saturday",
+                en: "Harry hurriedly hands hot honey to happy hamsters hopping home.",
+                ru: "Гарри поспешно подаёт горячий мёд счастливым хомякам, скачущим домой.",
+                trans: "[ˈhæri ˈhʌrɪdli hændz hɑt ˈhʌni tu ˈhæpi ˈhæmstərz ˈhɑpɪŋ hoʊm]"
+            },
+            {
+                day: "Sunday",
+                en: "If a bat fits in the bit, but a bat sits on the set, which bat bit the pet?",
+                ru: "Если летучая мышь помещается в бите, но мышь сидит на сете, какая мышь укусила питомца?",
+                trans: "[ɪf ə bæt fɪts ɪn ðə bɪt, bʌt ə bæt sɪts ɑn ðə sɛt, wɪʧ bæt bɪt ðə pɛt]"
+            }
+        ];
+
+        const container = document.getElementById('cardsContainer');
+        const status = document.getElementById('statusMessage');
+
+        // Рендеринг карточек
+        function renderCards() {
+            container.innerHTML = '';
+            twisters.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const header = document.createElement('div');
+                header.className = 'card-header';
+
+                const daySpan = document.createElement('span');
+                daySpan.className = 'day';
+                daySpan.textContent = item.day;
+                header.appendChild(daySpan);
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+
+                const micBtn = document.createElement('button');
+                micBtn.textContent = '🎤';
+                micBtn.title = 'Прослушать скороговорку';
+                micBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    speakTwister(index);
+                });
+                actions.appendChild(micBtn);
+
+                header.appendChild(actions);
+                card.appendChild(header);
+
+                const enDiv = document.createElement('div');
+                enDiv.className = 'en-text';
+                enDiv.textContent = item.en;
+                card.appendChild(enDiv);
+
+                const ruDiv = document.createElement('div');
+                ruDiv.className = 'ru-text';
+                ruDiv.textContent = item.ru;
+                card.appendChild(ruDiv);
+
+                const transDiv = document.createElement('div');
+                transDiv.className = 'transcription';
+                transDiv.textContent = item.trans;
+                card.appendChild(transDiv);
+
+                container.appendChild(card);
+            });
+        }
+
+        // Озвучивание скороговорки
+        function speakTwister(index) {
+            const item = twisters[index];
+            if (!item) return;
+            const text = item.en;
+            status.textContent = `🔊 Озвучивание ${item.day}...`;
+            speakText(text, () => {
+                status.textContent = `✅ Озвучено: ${item.day}`;
+            });
+        }
+
+        // Озвучивание памятки целиком
+        function speakGuide() {
+            const guideText = `
+                Tips for practicing tongue twisters in English. Read step by step and have fun!
+                Understand first. Read the tongue twister slowly. Find unknown words in a dictionary. The sentence must make sense to you.
+                Whisper and exaggerate. Whisper the tongue twister very slowly. Make every sound bigger than normal. Feel your lips and tongue move.
+                Find the rhythm. Clap your hands or tap your finger. Find the beat of the sentence. Speak like you are telling a little story.
+                Slow is good. Do not try to be fast. Try to be clear. First say it perfectly slow. Then try a little faster. Speed gives no prize.
+                Repeat 3 times. Say the tongue twister 3 times in a row. Rest for 5 seconds. Then say it 3 times again. This builds muscle memory.
+                Connect words together. Listen to native speakers. Words often join. For example, got to sounds like gotta. Do not say every word alone.
+                Move your hand. Move your hand like a conductor. Keep the same rhythm. This helps when the words are hard.
+                Record your voice. Record with your phone. Listen back. You will hear mistakes. You cannot hear them while speaking.
+                Practice every day. Do tongue twisters for 5 minutes every morning. Your mouth muscles will get stronger. Your speech will get clearer.
+                Watch your mouth in a mirror. Look at your lips and tongue. Are they moving correctly? Fix it if you see a mistake.
+                Bonus for English learners. Keep your R soft. And remember: practice slow equals win.
+                Example. She sells sea shells on the sea shore. Start slow. Then faster. Then full speed, but clear!
+                Golden rule: Slow and clear is better than fast and messy. Every time.
+            `;
+            status.textContent = '🔊 Озвучивание памятки...';
+            speakText(guideText, () => {
+                status.textContent = '✅ Памятка озвучена';
+            });
+        }
+
+        // Основная функция синтеза речи (американский акцент, естественный голос)
+        function speakText(text, callback) {
+            if (!window.speechSynthesis) {
+                status.textContent = '❌ Ваш браузер не поддерживает синтез речи.';
+                if (callback) callback();
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.92;
+            utterance.pitch = 1.0;
+
+            const voices = window.speechSynthesis.getVoices();
+            let selected = null;
+            // Приоритет: облачные голоса, затем Google, Samantha, Zira
+            const cloudVoices = voices.filter(v => v.localService === false && v.lang.startsWith('en'));
+            const preferred = ['Google', 'Amazon', 'Microsoft', 'Samantha', 'Zira'];
+            for (let name of preferred) {
+                const found = cloudVoices.find(v => v.name.includes(name));
+                if (found) { selected = found; break; }
+            }
+            if (!selected) {
+                selected = cloudVoices.find(v => v.lang.startsWith('en-US')) || cloudVoices.find(v => v.lang.startsWith('en')) || null;
+            }
+            if (!selected) {
+                selected = voices.find(v => v.lang.startsWith('en-US')) || voices.find(v => v.lang.startsWith('en')) || null;
+            }
+            if (selected) {
+                utterance.voice = selected;
+            }
+
+            if (callback) {
+                utterance.onend = callback;
+                utterance.onerror = callback;
+            }
+            window.speechSynthesis.speak(utterance);
+            return utterance;
+        }
+
+        // Инициализация
+        renderCards();
+
+        if (window.speechSynthesis) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        // Модальное окно
+        const modalOverlay = document.getElementById('modalOverlay');
+        const helpBtn = document.getElementById('helpBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const speakGuideBtn = document.getElementById('speakGuideBtn');
+
+        helpBtn.addEventListener('click', () => {
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
+        });
+
+        speakGuideBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakGuide();
+        });
+
+        status.textContent = '💡 Нажмите 🎤, чтобы прослушать скороговорку.';
+    })();
+</script>
+</body>
+</html>
